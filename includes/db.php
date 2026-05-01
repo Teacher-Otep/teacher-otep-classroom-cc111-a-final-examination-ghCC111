@@ -1,9 +1,9 @@
 <?php
 $host = '127.0.0.1'; 
-$db   = 'cc111smsdb';  //sukatan yo dytoy jay nagan ti database yo
+$db   = 'minor_db';  
 $user = 'root';        //
 $pass = '';            //
-$port = '3308';        //nu nagusar kayo sabali nga port sukatan yo metlang dytoy
+$port = '3306';        
 $charset = 'utf8mb4';
 
 
