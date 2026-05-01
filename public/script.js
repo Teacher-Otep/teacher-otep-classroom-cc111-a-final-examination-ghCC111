@@ -1,38 +1,56 @@
-//fucntion to show selected section
-function showSection(sectionID){
-    //initially, select all sections
-    // use querySelectorAll for all sections with class content and homecontent
-    const sections = document.querySelectorAll('.content');
-    const homesection = document.querySelectorAll('.homecontent');
 
-    //hide the resulting content sections using foreach
+function showSection(sectionID){
+    const sections = document.querySelectorAll('.content');
+    const homeSection = document.getElementById('home');
     sections.forEach(section => {
-        section.style.display='none';
+        section.style.display = 'none';
     });
 
+    if(homeSection){
+        homeSection.style.display = 'none';
+    }
 
-    //select the section that would
-    //be displayed when clicked
     const activeSection = document.getElementById(sectionID);
     if(activeSection){
-        activeSection.style.display='block';
+        activeSection.style.display = 'block';
     }
 }
 
-//for the insertion success
 window.onload = function() {
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('status') === 'success') {
-        const toast = document.getElementById('success-toast');
+    const section = urlParams.get('section');
+    const status = urlParams.get('status');
+    const toast = document.getElementById('success-toast');
+
+    if(section){
+        showSection(section);
+    } else {
+        showSection('home');
+    }
+
+    if (status && toast) {
+
+        if (status === 'success') {
+            toast.textContent = "Student Added Successfully!";
+        } 
+        else if (status === 'updated') {
+            toast.textContent = "Student Updated Successfully!";
+        } 
+        else if (status === 'deleted') {
+            toast.textContent = "Student Deleted Successfully!";
+        }
+
         toast.classList.remove('toast-hidden');
-        
-        // Hide it automatically after 3 seconds
+
         setTimeout(() => {
             toast.style.opacity = '0';
-            setTimeout(() => toast.classList.add('toast-hidden'), 500);
-        }, 3000);
 
-        // Clean the URL
+            setTimeout(() => {
+                toast.classList.add('toast-hidden');
+                toast.style.opacity = '1';
+            }, 500);
+
+        }, 3000);
         window.history.replaceState({}, document.title, window.location.pathname);
     }
 }

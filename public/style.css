@@ -1,78 +1,138 @@
 body{
     display:flex;
-    justify-content: center;
     flex-direction: column;
-    background-color: rgb(255, 255, 255);
+    align-items: center;
+    background: linear-gradient(to bottom, #f5f7fb, #e9eef7);
+    margin:0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
+
 .navbar{
     display: flex;
-    justify-content:space-evenly;
-    width:80%;
-    height:5vh;
+    justify-content: space-evenly;
     align-items: center;
+    width: 85%;
+    padding: 12px;
+    margin-top: 20px;
     background-color: rgba(102, 176, 241, 1);
-    color: white;
-    border-radius:45px;
+    border-radius: 45px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
 #logo{
     width:40px;
-    height:auto;
-    filter: invert(30%) sepia(100%) saturate(500%) hue-rotate(200deg);
 }
 
 .navbarbuttons{
-    background-color:rgba(240, 255, 255, .3);
+    background-color: rgba(255,255,255,0.2);
     border:none;
-    width:100px;
+    width:110px;
+    padding:8px;
     border-radius:45px;
-    backdrop-filter: 5px;
-    color:aliceblue;
+    color:white;
+    cursor:pointer;
+    transition: all 0.25s ease;
 }
 
-.content,.homecontent{
+.navbarbuttons:hover{
+    background-color: white;
+    color: rgba(102, 176, 241, 1);
+    transform: translateY(-2px);
+}
+
+.content, .homecontent{
+    display:none;
+    width: 80%;
+    margin-top: 40px;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+#home{
     display:block;
-    align-items: center;
+    text-align: center;
 }
 
-.contenttitle,.label,.btns,.splash{
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color:rgb(102, 176, 241); 
-
+.contenttitle{
+    color: rgb(102, 176, 241);
+    margin-bottom: 20px;
 }
 
 .splash{
+    color: rgb(102, 176, 241);
     font-style: italic;
 }
 
-.label,.field,.btns{
-    margin-top:10px;
-}
-
-.label {
+.label{
     display: inline-block;
     width: 150px; 
     font-weight: bold;
 }
 
-.field {
-    display: inline-block;
-    width: 250px; 
-    padding: 5px;
-    box-sizing: border-box; 
+.field{
+    width: 250px;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: 0.2s;
+}
+
+.field:focus{
+    border-color: rgba(102, 176, 241, 1);
+    outline: none;
+    box-shadow: 0 0 5px rgba(102,176,241,0.5);
 }
 
 .btns{
-    width:182px;
-    padding:3px;
+    width: 180px;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    background-color: rgba(102, 176, 241, 1);
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btns:hover{
+    background-color: #4a9de0;
+    transform: scale(1.03);
 }
 
 #btncontainer{
     display:flex;
-    gap:20px;
+    gap:15px;
+    margin-top:15px;
 }
 
-/* For the insertion success message */
+table{
+    margin-top:20px;
+    border-collapse: collapse;
+    width:100%;
+    background:white;
+}
+
+th{
+    background-color: rgba(102, 176, 241, 1);
+    color:white;
+}
+
+th, td{
+    padding:10px;
+    text-align:center;
+    border:1px solid #ddd;
+}
+
+tr:nth-child(even){
+    background-color:#f9f9f9;
+}
+
+tr:hover{
+    background-color:#f1f7ff;
+}
+
 #success-toast {
     position: fixed;
     top: 20px;
